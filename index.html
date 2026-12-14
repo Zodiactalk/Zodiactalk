@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d45d9">
+<title>ZodiacTalk — Meet beyond the stars</title>
+<style>
+:root{--purple:#7049df;--deep:#39216f;--lav:#f2edff;--ink:#251d3a;--muted:#766f87;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(145deg,#f8f5ff 0%,#fff 55%,#f1edff 100%);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:22px 18px 48px}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px;color:var(--deep)}
+.logo{width:38px;height:38px;border-radius:13px;background:var(--purple);color:white;display:grid;place-items:center;font-size:22px;box-shadow:0 7px 18px #7049df35}
+.pill{font-size:12px;color:var(--purple);background:#eee8ff;padding:8px 12px;border-radius:30px;font-weight:700}
+.hero{text-align:center;max-width:650px;margin:0 auto 34px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);font-weight:800}
+h1{font-size:clamp(36px,7vw,58px);line-height:1.05;letter-spacing:-2px;margin:14px 0}
+h1 span{color:var(--purple)}
+.hero p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 auto;max-width:490px}
+.panel{background:#ffffffd9;border:1px solid #e9e2fa;border-radius:26px;padding:25px;box-shadow:0 18px 55px #39216f0c;max-width:760px;margin:auto}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.panel h2{font-size:19px;margin:0}
+.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sign{border:1.5px solid #eee9f8;background:#fff;border-radius:15px;padding:13px 5px 11px;color:var(--ink);transition:.18s}
+.sign .symbol{font-size:25px;display:block;margin-bottom:5px;color:var(--purple)}
+.sign strong{font-size:13px;display:block}
+.sign small{font-size:10px;color:var(--muted)}
+.sign.active{border-color:var(--purple);background:#f3efff;box-shadow:0 0 0 3px #7049df12}
+.actions{display:flex;gap:10px;margin-top:20px}
+.primary,.secondary{border:0;border-radius:14px;padding:14px 18px;font-weight:800}
+.primary{background:var(--purple);color:white;flex:1;box-shadow:0 8px 20px #7049df35}
+.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.secondary{background:#f1edfb;color:var(--deep)}
+.note{text-align:center;color:var(--muted);font-size:11px;margin:16px 0 0;line-height:1.5}
+#preview{display:none;max-width:760px;margin:18px auto 0}
+.chatbox{background:#fff;border:1px solid #e9e2fa;border-radius:24px;padding:22px}
+.chat-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eeeaf5;padding-bottom:14px}
+.chat-top strong{font-size:15px}
+.status{font-size:11px;color:#8a8297}
+.topic{background:#f5f1ff;border-radius:15px;padding:15px;margin:18px 0;color:var(--deep);font-size:14px;line-height:1.5}
+.topic b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--purple);margin-bottom:5px}
+.chat-actions{display:flex;flex-wrap:wrap;gap:8px}
+.topic-btn{border:1px solid #e6def8;background:white;color:var(--deep);padding:10px 12px;border-radius:20px;font-size:12px}
+.preview-msg{color:var(--muted);font-size:13px;line-height:1.6;margin-top:16px}
+footer{text-align:center;color:#9891a7;font-size:11px;margin-top:34px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(6,1fr)}.panel{padding:30px}}
+@media(max-width:390px){.wrap{padding-left:13px;padding-right:13px}.panel{padding:18px}.grid{gap:7px}.sign{padding:11px 3px}.sign strong{font-size:12px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><div class="logo">✧</div> ZodiacTalk</div><div class="pill">100% anonymous</div></nav>
+<header class="hero">
+<div class="eyebrow">A little cosmic connection</div>
+<h1>Meet someone <span>new.</span><br>Keep it anonymous.</h1>
+<p>No profiles. No pressure. Just random conversations, zodiac signs, and interesting topics to break the ice.</p>
+</header>
+<main>
+<section class="panel" id="choose">
+<div class="panel-head"><h2>Choose your zodiac sign</h2><span class="small">Your sign is your identity</span></div>
+<div class="grid" id="signGrid">
+<button class="sign" data-sign="Aries"><span class="symbol">♈</span><strong>Aries</strong><small>Mar 21–Apr 19</small></button>
+<button class="sign" data-sign="Taurus"><span class="symbol">♉</span><strong>Taurus</strong><small>Apr 20–May 20</small></button>
+<button class="sign" data-sign="Gemini"><span class="symbol">♊</span><strong>Gemini</strong><small>May 21–Jun 20</small></button>
+<button class="sign" data-sign="Cancer"><span class="symbol">♋</span><strong>Cancer</strong><small>Jun 21–Jul 22</small></button>
+<button class="sign" data-sign="Leo"><span class="symbol">♌</span><strong>Leo</strong><small>Jul 23–Aug 22</small></button>
+<button class="sign" data-sign="Virgo"><span class="symbol">♍</span><strong>Virgo</strong><small>Aug 23–Sep 22</small></button>
+<button class="sign" data-sign="Libra"><span class="symbol">♎</span><strong>Libra</strong><small>Sep 23–Oct 22</small></button>
+<button class="sign" data-sign="Scorpio"><span class="symbol">♏</span><strong>Scorpio</strong><small>Oct 23–Nov 21</small></button>
+<button class="sign" data-sign="Sagittarius"><span class="symbol">♐</span><strong>Sagittarius</strong><small>Nov 22–Dec 21</small></button>
+<button class="sign" data-sign="Capricorn"><span class="symbol">♑</span><strong>Capricorn</strong><small>Dec 22–Jan 19</small></button>
+<button class="sign" data-sign="Aquarius"><span class="symbol">♒</span><strong>Aquarius</strong><small>Jan 20–Feb 18</small></button>
+<button class="sign" data-sign="Pisces"><span class="symbol">♓</span><strong>Pisces</strong><small>Feb 19–Mar 20</small></button>
+</div>
+<div class="actions"><button class="secondary" id="randomBtn">Surprise me</button><button class="primary" id="enterBtn" disabled>Continue →</button></div>
+<p class="note">Your real name, email, and profile are not displayed. Be respectful and never share private information.</p>
+</section>
+<section id="preview">
+<div class="chatbox">
+<div class="chat-top"><div><strong id="youAre">You are chatting as —</strong><div class="status">Preview room · not connected to other people yet</div></div><button class="secondary" id="backBtn">Change sign</button></div>
+<div class="topic"><b>✦ Conversation starter</b><span id="topicText">Which zodiac stereotype do you think is completely wrong?</span></div>
+<div class="chat-actions"><button class="topic-btn">♢ Zodiac hot takes</button><button class="topic-btn">♡ Love & friendship</button><button class="topic-btn">☾ Random questions</button></div>
+<p class="preview-msg">This is the first visual preview of ZodiacTalk. Live anonymous matching and real-time messaging will be connected in the next build step.</p>
+</div>
+</section>
+</main>
+<footer>Made for curious minds ✦ Stay kind. Stay anonymous.</footer>
+</div>
+<script>
+let selectedSign="";
+const signs=[...document.querySelectorAll(".sign")];
+const enter=document.getElementById("enterBtn");
+function choose(sign){
+ selectedSign=sign;
+ signs.forEach(b=>b.classList.toggle("active",b.dataset.sign===sign));
+ enter.disabled=false;
+}
+signs.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.sign)));
+document.getElementById("randomBtn").addEventListener("click",()=>{
+ const pick=signs[Math.floor(Math.random()*signs.length)];
+ choose(pick.dataset.sign);
+});
+document.getElementById("enterBtn").addEventListener("click",()=>{
+ document.getElementById("choose").style.display="none";
+ document.getElementById("preview").style.display="block";
+ document.getElementById("youAre").textContent="You are "+selectedSign;
+ const topics=["Which zodiac stereotype do you think is completely wrong?","What makes someone instantly interesting to talk to?","Would you rather know your future or change your past?","What is one green flag people often overlook?"];
+ document.getElementById("topicText").textContent=topics[Math.floor(Math.random()*topics.length)];
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("backBtn").addEventListener("click",()=>{
+ document.getElementById("preview").style.display="none";
+ document.getElementById("choose").style.display="block";
+});
+</script>
+</body>
+</html>
